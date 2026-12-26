@@ -31,3 +31,31 @@ Sistema web de gestión de inventario, compras y ventas para una tienda de zapat
 3. En `src/main/resources/`, copia `application.properties.example`, renómbralo a `application.properties` y completa tus credenciales (`TU_USUARIO_MYSQL`, `TU_CONTRASEÑA_MYSQL` y `TU_CLAVE_SECRETA_JWT`).
 4. Ejecuta la aplicación desde Eclipse/Spring Tools o en terminal con: ./mvnw spring-boot:run
 5. Abre en el navegador: http://localhost:8999/casazapatillas
+
+## Capturas del sistema
+
+### Inicio de sesión
+[docs/capturas/Login.png]
+
+### Menú Principal
+[docs/capturas/Men%C3%BA%20Principal.png]
+
+### Ventas (Maestro - Detalle)
+[docs/capturas/Listado%20de%20Ventas.png]
+[docs/capturas/Registrar%20Venta.png]
+[docs/capturas/Ver%20Detalle%20de%20Venta.png]
+
+### Compras (Maestro - Detalle)
+[docs/capturas/Listado%20de%20Compras-2.png]
+[docs/capturas/Registrar%20Compra-2.png]
+[docs/capturas/Ver%20Detalle%20de%20Compra-2.png]
+
+## Base de datos y documentación
+- Scripts SQL: carpeta `database/` (ejecuta primero `creacion de la bd casazapatillas.sql` y luego `insertando datos a la db casazapatillas.sql`).
+- Colección de Postman (API REST con JWT): `docs/api-casazapatillas-2026-1 jwt.postman_collection.json`.
+
+### Modelo Lógico
+[docs/Logical.png]
+
+### Modelo Físico
+[docs/modelo_fisico.png]
