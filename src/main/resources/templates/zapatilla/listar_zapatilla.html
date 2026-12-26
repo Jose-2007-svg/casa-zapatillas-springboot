@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/plantilla :: head('Zapatillas')}"></head>
+
+<body>
+	<div th:replace="~{fragments/plantilla :: navbar}"></div>
+	<div class="container-fluid">
+		<div class="row">
+			<div th:replace="~{fragments/plantilla :: sidebar}"></div>
+			<main class="col-md-9 col-lg-10 p-4">
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h3 class="fw-bold mb-0">Mantenimiento de Zapatillas</h3>
+					<div class="d-flex gap-2">
+						<a th:href="@{/zapatilla/registro}" class="btn btn-cz">
+							<i class="bi bi-plus-circle me-1"></i> Nueva Zapatilla
+						</a>
+						<a th:href="@{/zapatilla/habilitar}" class="btn btn-dark">
+							<i class="bi bi-toggle-on me-1"></i> Habilitar / Deshabilitar
+						</a>
+					</div>
+				</div>
+
+				<div class="card cz-card p-3">
+					<div class="table-responsive">
+						<table class="table table-hover align-middle mb-0">
+							<thead>
+								<tr>
+									<th>Código</th>
+									<th>Nombre</th>
+									<th>Categoría</th>
+									<th>Marca</th>
+									<th>Talla</th>
+									<th>Color</th>
+									<th>P. Venta</th>
+									<th>P. Compra</th>
+									<th>Stock</th>
+									<th>Ingreso</th>
+									<th>Estado</th>
+									<th class="text-center">Acciones</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="z : ${lista}">
+									<td th:text="${z.codigo}">1</td>
+									<td>
+										<div class="fw-semibold" th:text="${z.nombre}">Air Force 1 Low</div>
+										<small class="text-muted" th:text="${z.descripcion}">Descripción</small>
+									</td>
+									<td th:text="${z.categoria != null ? z.categoria.nombre : ''}">Urbano</td>
+									<td th:text="${z.marca != null ? z.marca.nombre : ''}">Nike</td>
+									<td th:text="${z.talla != null ? z.talla.nombre : ''}">41</td>
+									<td th:text="${z.color != null ? z.color.nombre : ''}">Blanco</td>
+									<td th:text="'S/ ' + ${#numbers.formatDecimal(z.precioVenta, 1, 2)}">S/ 380.00</td>
+									<td th:text="'S/ ' + ${#numbers.formatDecimal(z.precioCompra, 1, 2)}">S/ 260.00</td>
+									<td>
+										<span class="badge bg-info text-dark" th:text="${z.stock}">20</span>
+									</td>
+									<td th:text="${z.fechaIngreso}">2026-11-01</td>
+									<td>
+										<span th:if="${z.estado}" class="badge bg-success">Habilitado</span>
+										<span th:unless="${z.estado}" class="badge bg-secondary">Deshabilitado</span>
+									</td>
+									<td class="text-center text-nowrap">
+										<a th:href="@{/zapatilla/actualiza/{id}(id=${z.codigo})}" class="btn btn-warning btn-sm me-1">
+											<i class="bi bi-pencil-square"></i> Actualizar
+										</a>
+										<a th:href="@{/zapatilla/eliminar/{id}(id=${z.codigo})}" class="btn btn-danger btn-sm"
+											onclick="return confirm('¿Seguro que deseas eliminar esta zapatilla?');">
+											<i class="bi bi-trash"></i> Eliminar
+										</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div th:replace="~{fragments/plantilla :: footer}"></div>
+			</main>
+		</div>
+	</div>
+</body>
+
+</html>

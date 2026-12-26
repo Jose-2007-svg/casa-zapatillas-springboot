@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/plantilla :: head('Detalle de Compra')}"></head>
+
+<body>
+	<div th:replace="~{fragments/plantilla :: navbar}"></div>
+	<div class="container-fluid">
+		<div class="row">
+			<div th:replace="~{fragments/plantilla :: sidebar}"></div>
+			<main class="col-md-9 col-lg-10 p-4">
+				<div class="d-flex justify-content-between align-items-center mb-4 d-print-none">
+					<h3 class="fw-bold mb-0">Orden de Compra</h3>
+					<div class="d-flex gap-2">
+						<button type="button" class="btn btn-cz" onclick="window.print()">
+							<i class="bi bi-printer me-1"></i> Imprimir Orden
+						</button>
+						<a th:href="@{/compra/mostrar}" class="btn btn-secondary">
+							<i class="bi bi-arrow-left me-1"></i> Regresar
+						</a>
+					</div>
+				</div>
+
+				<div class="card cz-card p-4">
+					<div class="row border-bottom pb-3 mb-3">
+						<div class="col-md-6">
+							<h4 class="fw-bold text-danger mb-1">LA CASA DE LAS ZAPATILLAS E.I.R.L.</h4>
+							<div class="small text-muted">RUC: 20616715811 | Los Olivos, Lima - Perú</div>
+						</div>
+						<div class="col-md-6 text-md-end">
+							<h5 class="fw-bold mb-1" th:text="'ORDEN N° C-' + ${#numbers.formatInteger(compra.numero, 5)}">C-00001</h5>
+							<div class="small text-muted" th:text="'Fecha: ' + ${#temporals.format(compra.fecha, 'dd/MM/yyyy HH:mm')}">Fecha</div>
+						</div>
+					</div>
+
+					<div class="row mb-4">
+						<div class="col-md-6">
+							<strong>Proveedor:</strong>
+							<span th:text="${compra.proveedor != null ? compra.proveedor.razonSocial : ''}">Proveedor</span><br>
+							<strong>RUC:</strong>
+							<span th:text="${compra.proveedor != null ? compra.proveedor.ruc : ''}">RUC</span>
+						</div>
+						<div class="col-md-6 text-md-end">
+							<strong>Registrado por:</strong>
+							<span th:text="${compra.empleado != null ? compra.empleado.nombre + ' ' + compra.empleado.apellidoPaterno : ''}">Empleado</span><br>
+							<strong>Estado:</strong>
+							<span th:if="${compra.estado}" class="badge bg-success">Registrada</span>
+							<span th:unless="${compra.estado}" class="badge bg-secondary">Anulada</span>
+						</div>
+					</div>
+
+					<div class="table-responsive">
+						<table class="table table-bordered align-middle">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Zapatilla</th>
+									<th class="text-end">Precio Costo</th>
+									<th class="text-center">Cantidad</th>
+									<th class="text-end">Importe</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="d, stat : ${detalles}">
+									<td th:text="${stat.count}">1</td>
+									<td th:text="${d.zapatilla != null ? d.zapatilla.nombre : ''}">Air Force 1</td>
+									<td class="text-end" th:text="'S/ ' + ${#numbers.formatDecimal(d.precio, 1, 2)}">S/ 260.00</td>
+									<td class="text-center" th:text="${d.cantidad}">10</td>
+									<td class="text-end fw-semibold" th:text="'S/ ' + ${#numbers.formatDecimal(d.precio * d.cantidad, 1, 2)}">S/ 2600.00</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="row justify-content-end mt-3">
+						<div class="col-md-4">
+							<ul class="list-group">
+								<li class="list-group-item d-flex justify-content-between">
+									<span>Subtotal:</span>
+									<strong th:text="'S/ ' + ${#numbers.formatDecimal(total / 1.18, 1, 2)}">S/ 0.00</strong>
+								</li>
+								<li class="list-group-item d-flex justify-content-between">
+									<span>IGV (18%):</span>
+									<strong th:text="'S/ ' + ${#numbers.formatDecimal(total - (total / 1.18), 1, 2)}">S/ 0.00</strong>
+								</li>
+								<li class="list-group-item d-flex justify-content-between bg-dark text-white">
+									<span class="fw-bold">TOTAL:</span>
+									<strong th:text="'S/ ' + ${#numbers.formatDecimal(total, 1, 2)}">S/ 0.00</strong>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div th:replace="~{fragments/plantilla :: footer}"></div>
+			</main>
+		</div>
+	</div>
+</body>
+
+</html>

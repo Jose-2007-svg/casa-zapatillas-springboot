@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/plantilla :: head('Registrar Cliente')}"></head>
+
+<body>
+	<div th:replace="~{fragments/plantilla :: navbar}"></div>
+	<div class="container-fluid">
+		<div class="row">
+			<div th:replace="~{fragments/plantilla :: sidebar}"></div>
+			<main class="col-md-9 col-lg-10 p-4">
+				<h3 class="fw-bold mb-4">Registrar Cliente</h3>
+				<div class="card cz-card p-4" style="max-width: 900px;">
+					<form th:action="@{/cliente/registrar}" th:object="${cliente}" method="post">
+						<div class="row g-3">
+							<div class="col-md-4">
+								<label for="nombre" class="form-label fw-semibold">Nombres</label>
+								<input type="text" class="form-control" id="nombre" th:field="*{nombre}" maxlength="40" required>
+							</div>
+							<div class="col-md-4">
+								<label for="apellidoPaterno" class="form-label fw-semibold">Apellido Paterno</label>
+								<input type="text" class="form-control" id="apellidoPaterno" th:field="*{apellidoPaterno}" maxlength="40" required>
+							</div>
+							<div class="col-md-4">
+								<label for="apellidoMaterno" class="form-label fw-semibold">Apellido Materno</label>
+								<input type="text" class="form-control" id="apellidoMaterno" th:field="*{apellidoMaterno}" maxlength="40" required>
+							</div>
+
+							<div class="col-md-4">
+								<label for="tipoDocumento" class="form-label fw-semibold">Tipo de Documento</label>
+								<select class="form-select" id="tipoDocumento" th:field="*{tipoDocumento.codigo}" required>
+									<option value="0">-- Seleccione Tipo --</option>
+									<option th:each="td : ${tiposDocumento}" th:value="${td.codigo}" th:text="${td.nombre}"></option>
+								</select>
+							</div>
+							<div class="col-md-4">
+								<label for="numeroDocumento" class="form-label fw-semibold">N° Documento</label>
+								<input type="text" class="form-control" id="numeroDocumento" th:field="*{numeroDocumento}" maxlength="15" required>
+							</div>
+							<div class="col-md-4">
+								<label for="fechaNacimiento" class="form-label fw-semibold">Fecha de Nacimiento</label>
+								<input type="date" class="form-control" id="fechaNacimiento" th:field="*{fechaNacimiento}" required>
+							</div>
+
+							<div class="col-md-4">
+								<label for="sexo" class="form-label fw-semibold">Sexo</label>
+								<select class="form-select" id="sexo" th:field="*{sexo.codigo}" required>
+									<option value="0">-- Seleccione Sexo --</option>
+									<option th:each="s : ${sexos}" th:value="${s.codigo}" th:text="${s.nombre}"></option>
+								</select>
+							</div>
+							<div class="col-md-4">
+								<label for="nacionalidad" class="form-label fw-semibold">Nacionalidad</label>
+								<input type="text" class="form-control" id="nacionalidad" th:field="*{nacionalidad}" maxlength="50" required>
+							</div>
+							<div class="col-md-4">
+								<label for="distrito" class="form-label fw-semibold">Distrito</label>
+								<select class="form-select" id="distrito" th:field="*{distrito.codigo}" required>
+									<option value="0">-- Seleccione Distrito --</option>
+									<option th:each="d : ${distritos}" th:value="${d.codigo}" th:text="${d.nombre}"></option>
+								</select>
+							</div>
+
+							<div class="col-12">
+								<label for="direccion" class="form-label fw-semibold">Dirección</label>
+								<input type="text" class="form-control" id="direccion" th:field="*{direccion}" maxlength="200" required>
+							</div>
+
+							<div class="col-md-4">
+								<label for="telefono" class="form-label fw-semibold">Teléfono</label>
+								<input type="text" class="form-control" id="telefono" th:field="*{telefono}" maxlength="15" required>
+							</div>
+							<div class="col-md-4">
+								<label for="celular" class="form-label fw-semibold">Celular</label>
+								<input type="text" class="form-control" id="celular" th:field="*{celular}" maxlength="15" required>
+							</div>
+							<div class="col-md-4">
+								<label for="correo" class="form-label fw-semibold">Correo</label>
+								<input type="email" class="form-control" id="correo" th:field="*{correo}" maxlength="100" required>
+							</div>
+						</div>
+
+						<div class="form-check my-4">
+							<input type="checkbox" class="form-check-input" id="estado" th:field="*{estado}">
+							<label class="form-check-label" for="estado">Habilitado</label>
+						</div>
+
+						<div class="d-flex gap-2">
+							<button type="submit" class="btn btn-cz">
+								<i class="bi bi-save me-1"></i> Registrar
+							</button>
+							<a th:href="@{/cliente/mostrar}" class="btn btn-secondary">Cancelar</a>
+						</div>
+					</form>
+				</div>
+				<div th:replace="~{fragments/plantilla :: footer}"></div>
+			</main>
+		</div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/plantilla :: head('Menú Principal')}"></head>
+
+<body>
+	<div th:replace="~{fragments/plantilla :: navbar}"></div>
+
+	<div class="container-fluid">
+		<div class="row">
+			<div th:replace="~{fragments/plantilla :: sidebar}"></div>
+
+			<main class="col-md-9 col-lg-10 p-4">
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<div>
+						<h2 class="fw-bold mb-0">Menú Principal</h2>
+						<p class="text-muted mb-0">
+							Bienvenido, <strong th:text="${nombrecompleto}">Usuario</strong>
+							(<span th:text="${rol}">Rol</span>) — Panel de control general.
+						</p>
+					</div>
+					<div class="d-flex gap-2">
+						<a th:href="@{/venta/registro}" class="btn btn-cz">
+							<i class="bi bi-plus-circle me-1"></i> Nueva Venta
+						</a>
+						<a th:href="@{/compra/registro}" class="btn btn-dark">
+							<i class="bi bi-plus-circle me-1"></i> Nueva Compra
+						</a>
+					</div>
+				</div>
+
+				<!-- TARJETAS KPI -->
+				<div class="row g-3 mb-4">
+					<div class="col-sm-6 col-xl-3">
+						<div class="card cz-card kpi-card p-3">
+							<div class="d-flex justify-content-between align-items-center">
+								<div>
+									<div class="text-muted small fw-semibold">Zapatillas Activas</div>
+									<div class="fs-2 fw-bold" th:text="${totalZapatillas}">0</div>
+								</div>
+								<i class="bi bi-box-seam fs-1 text-danger opacity-75"></i>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 col-xl-3">
+						<div class="card cz-card kpi-card p-3">
+							<div class="d-flex justify-content-between align-items-center">
+								<div>
+									<div class="text-muted small fw-semibold">Clientes Registrados</div>
+									<div class="fs-2 fw-bold" th:text="${totalClientes}">0</div>
+								</div>
+								<i class="bi bi-people fs-1 text-danger opacity-75"></i>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 col-xl-3">
+						<div class="card cz-card kpi-card p-3">
+							<div class="d-flex justify-content-between align-items-center">
+								<div>
+									<div class="text-muted small fw-semibold">Ventas Realizadas</div>
+									<div class="fs-2 fw-bold" th:text="${totalVentas}">0</div>
+								</div>
+								<i class="bi bi-cart-check fs-1 text-danger opacity-75"></i>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-6 col-xl-3">
+						<div class="card cz-card kpi-card p-3">
+							<div class="d-flex justify-content-between align-items-center">
+								<div>
+									<div class="text-muted small fw-semibold">Compras / Reposiciones</div>
+									<div class="fs-2 fw-bold" th:text="${totalCompras}">0</div>
+								</div>
+								<i class="bi bi-truck fs-1 text-danger opacity-75"></i>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- ACCESOS RÁPIDOS -->
+				<div class="card cz-card p-4">
+					<h5 class="fw-bold mb-3"><i class="bi bi-grid-fill text-danger me-2"></i>Accesos Rápidos</h5>
+					<div class="row g-3">
+						<div class="col-md-3">
+							<a th:href="@{/zapatilla/mostrar}" class="btn btn-outline-dark w-100 py-3">
+								<i class="bi bi-box-seam d-block fs-3 mb-1 text-danger"></i> Catálogo de Zapatillas
+							</a>
+						</div>
+						<div class="col-md-3">
+							<a th:href="@{/venta/mostrar}" class="btn btn-outline-dark w-100 py-3">
+								<i class="bi bi-receipt d-block fs-3 mb-1 text-danger"></i> Historial de Ventas
+							</a>
+						</div>
+						<div class="col-md-3">
+							<a th:href="@{/compra/mostrar}" class="btn btn-outline-dark w-100 py-3">
+								<i class="bi bi-truck d-block fs-3 mb-1 text-danger"></i> Compras a Proveedores
+							</a>
+						</div>
+						<div class="col-md-3">
+							<a th:href="@{/empleado/mostrar}" class="btn btn-outline-dark w-100 py-3">
+								<i class="bi bi-person-badge d-block fs-3 mb-1 text-danger"></i> Gestión de Empleados
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div th:replace="~{fragments/plantilla :: footer}"></div>
+			</main>
+		</div>
+	</div>
+</body>
+
+</html>

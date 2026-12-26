@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/plantilla :: head('Clientes')}"></head>
+
+<body>
+	<div th:replace="~{fragments/plantilla :: navbar}"></div>
+	<div class="container-fluid">
+		<div class="row">
+			<div th:replace="~{fragments/plantilla :: sidebar}"></div>
+			<main class="col-md-9 col-lg-10 p-4">
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h3 class="fw-bold mb-0">Mantenimiento de Clientes</h3>
+					<div class="d-flex gap-2">
+						<a th:href="@{/cliente/registro}" class="btn btn-cz">
+							<i class="bi bi-plus-circle me-1"></i> Nuevo Cliente
+						</a>
+						<a th:href="@{/cliente/habilitar}" class="btn btn-dark">
+							<i class="bi bi-toggle-on me-1"></i> Habilitar / Deshabilitar
+						</a>
+					</div>
+				</div>
+
+				<div class="card cz-card p-3">
+					<div class="table-responsive">
+						<table class="table table-hover align-middle mb-0">
+							<thead>
+								<tr>
+									<th>Código</th>
+									<th>Cliente</th>
+									<th>Documento</th>
+									<th>Celular</th>
+									<th>Correo</th>
+									<th>Distrito</th>
+									<th>Sexo</th>
+									<th>Estado</th>
+									<th class="text-center">Acciones</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="c : ${lista}">
+									<td th:text="${c.codigo}">1</td>
+									<td>
+										<div class="fw-semibold" th:text="${c.nombre + ' ' + c.apellidoPaterno + ' ' + c.apellidoMaterno}">Carlos Mendoza Quispe</div>
+										<small class="text-muted" th:text="${c.direccion}">Dirección</small>
+									</td>
+									<td>
+										<span th:text="${c.tipoDocumento != null ? c.tipoDocumento.nombre : ''}">DNI</span>:
+										<span th:text="${c.numeroDocumento}">71234567</span>
+									</td>
+									<td th:text="${c.celular}">987654321</td>
+									<td th:text="${c.correo}">carlos@gmail.com</td>
+									<td th:text="${c.distrito != null ? c.distrito.nombre : ''}">Los Olivos</td>
+									<td th:text="${c.sexo != null ? c.sexo.nombre : ''}">Masculino</td>
+									<td>
+										<span th:if="${c.estado}" class="badge bg-success">Habilitado</span>
+										<span th:unless="${c.estado}" class="badge bg-secondary">Deshabilitado</span>
+									</td>
+									<td class="text-center text-nowrap">
+										<a th:href="@{/cliente/actualiza/{id}(id=${c.codigo})}" class="btn btn-warning btn-sm me-1">
+											<i class="bi bi-pencil-square"></i> Actualizar
+										</a>
+										<a th:href="@{/cliente/eliminar/{id}(id=${c.codigo})}" class="btn btn-danger btn-sm"
+											onclick="return confirm('¿Seguro que deseas eliminar este cliente?');">
+											<i class="bi bi-trash"></i> Eliminar
+										</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div th:replace="~{fragments/plantilla :: footer}"></div>
+			</main>
+		</div>
+	</div>
+</body>
+
+</html>
