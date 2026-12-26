@@ -46,9 +46,9 @@ Sistema web de gestión de inventario, compras y ventas para una tienda de zapat
 <img src="docs/capturas/Ver%20Detalle%20de%20Venta.png" alt="Ticket de Venta" width="100%">
 
 ### Compras (Maestro - Detalle)
-<img src="docs/capturas/Listado%20de%20Compras-2.png" alt="Listado de Compras" width="100%">
-<img src="docs/capturas/Registrar%20Compra-2.png" alt="Registrar Compra" width="100%">
-<img src="docs/capturas/Ver%20Detalle%20de%20Compra-2.png" alt="Orden de Compra" width="100%">
+<img src="docs/capturas/Listado%20de%20Compras.png" alt="Listado de Compras" width="100%">
+<img src="docs/capturas/Registrar%20Compra.png" alt="Registrar Compra" width="100%">
+<img src="docs/capturas/Ver%20Detalle%20de%20Compra.png" alt="Orden de Compra" width="100%">
 
 ## Base de datos y documentación
 - Scripts SQL: carpeta `database/` (ejecuta primero `creacion de la bd casazapatillas.sql` y luego `insertando datos a la db casazapatillas.sql`).
