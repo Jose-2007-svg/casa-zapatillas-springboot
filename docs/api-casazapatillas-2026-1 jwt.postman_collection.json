@@ -1,0 +1,2514 @@
+{
+  "info": {
+    "_postman_id": "716d48fb-f27e-4b79-814d-67dcc9d0e802",
+    "name": "api-casazapatillas-2026-1 jwt",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57999635",
+    "_collection_link": "https://go.postman.co/collection/57999635-716d48fb-f27e-4b79-814d-67dcc9d0e802?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "seguridad",
+      "item": [
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) {",
+                  "    pm.collectionVariables.set('token', res.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"emp01\",\n  \"clave\": \"hash01\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "categoria",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/categoria",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "categoria"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/categoria/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "categoria",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/categoria/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "categoria",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Trail Running\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/categoria",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "categoria"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Urbano Editado\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/categoria/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "categoria",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/categoria/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "categoria",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/categoria/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "categoria",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "marca",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/marca",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "marca"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/marca/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "marca",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/marca/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "marca",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Reebok\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/marca",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "marca"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nike Editado\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/marca/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "marca",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/marca/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "marca",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/marca/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "marca",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "talla",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/talla",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "talla"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/talla/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "talla",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/talla/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "talla",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"44\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/talla",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "talla"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"38\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/talla/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "talla",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/talla/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "talla",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/talla/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "talla",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "color",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/color",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "color"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/color/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "color",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/color/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "color",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Beige\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/color",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "color"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Blanco\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/color/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "color",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/color/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "color",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/color/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "color",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "distrito",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/distrito",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "distrito"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/distrito/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "distrito",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/distrito/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "distrito",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"San Isidro\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/distrito",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "distrito"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Los Olivos\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/distrito/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "distrito",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/distrito/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "distrito",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/distrito/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "distrito",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "sexo",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/sexo",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "sexo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/sexo/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "sexo",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/sexo/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "sexo",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Unisex\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/sexo",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "sexo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Masculino\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/sexo/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "sexo",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/sexo/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "sexo",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/sexo/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "sexo",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "tipodocumento",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/tipodocumento",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "tipodocumento"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/tipodocumento/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "tipodocumento",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/tipodocumento/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "tipodocumento",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"RUC\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/tipodocumento",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "tipodocumento"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"DNI\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/tipodocumento/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "tipodocumento",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/tipodocumento/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "tipodocumento",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/tipodocumento/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "tipodocumento",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "rol",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/rol",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "rol"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/rol/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "rol",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/rol/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "rol",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Supervisor\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/rol",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "rol"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Administrador\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/rol/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "rol",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/rol/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "rol",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/rol/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "rol",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "zapatilla",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/zapatilla",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "zapatilla"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/zapatilla/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "zapatilla",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/zapatilla/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "zapatilla",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Air Max 90\",\n  \"descripcion\": \"Zapatilla urbana con cámara de aire\",\n  \"fechaIngreso\": \"2026-12-08\",\n  \"precioVenta\": 420.00,\n  \"precioCompra\": 290.00,\n  \"stock\": 15,\n  \"estado\": true,\n  \"categoria\": { \"codigo\": 1 },\n  \"marca\": { \"codigo\": 1 },\n  \"talla\": { \"codigo\": 4 },\n  \"color\": { \"codigo\": 1 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/zapatilla",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "zapatilla"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Air Force 1 Low\",\n  \"descripcion\": \"Zapatilla urbana clásica actualizada\",\n  \"fechaIngreso\": \"2026-11-01\",\n  \"precioVenta\": 390.00,\n  \"precioCompra\": 260.00,\n  \"stock\": 20,\n  \"estado\": true,\n  \"categoria\": { \"codigo\": 1 },\n  \"marca\": { \"codigo\": 1 },\n  \"talla\": { \"codigo\": 4 },\n  \"color\": { \"codigo\": 1 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/zapatilla/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "zapatilla",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/zapatilla/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "zapatilla",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/zapatilla/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "zapatilla",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "cliente",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/cliente",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "cliente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/cliente/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "cliente",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/cliente/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "cliente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Andrea\",\n  \"apellidoPaterno\": \"Rojas\",\n  \"apellidoMaterno\": \"Paredes\",\n  \"numeroDocumento\": \"74561238\",\n  \"fechaNacimiento\": \"2000-04-18\",\n  \"nacionalidad\": \"Peruana\",\n  \"direccion\": \"Av. Las Palmeras 920\",\n  \"telefono\": \"015312456\",\n  \"celular\": \"984512369\",\n  \"correo\": \"andrea.rojas@gmail.com\",\n  \"estado\": true,\n  \"distrito\": { \"codigo\": 1 },\n  \"sexo\": { \"codigo\": 2 },\n  \"tipoDocumento\": { \"codigo\": 1 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/cliente",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "cliente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Carlos\",\n  \"apellidoPaterno\": \"Mendoza\",\n  \"apellidoMaterno\": \"Quispe\",\n  \"numeroDocumento\": \"71234567\",\n  \"fechaNacimiento\": \"1998-05-14\",\n  \"nacionalidad\": \"Peruana\",\n  \"direccion\": \"Av. Antúnez de Mayolo 1250\",\n  \"telefono\": \"015214587\",\n  \"celular\": \"987654321\",\n  \"correo\": \"carlos.mendoza@gmail.com\",\n  \"estado\": true,\n  \"distrito\": { \"codigo\": 1 },\n  \"sexo\": { \"codigo\": 1 },\n  \"tipoDocumento\": { \"codigo\": 1 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/cliente/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "cliente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/cliente/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "cliente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/cliente/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "cliente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "empleado",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/empleado",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "empleado"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/empleado/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "empleado",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/empleado/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "empleado",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis\",\n  \"apellidoPaterno\": \"Chávez\",\n  \"apellidoMaterno\": \"Vega\",\n  \"numeroDocumento\": \"71000009\",\n  \"fechaNacimiento\": \"1999-08-20\",\n  \"nacionalidad\": \"Peruana\",\n  \"direccion\": \"Av. Universitaria 1800\",\n  \"telefono\": \"014200009\",\n  \"celular\": \"930000009\",\n  \"correo\": \"luis.chavez@casazapatillas.pe\",\n  \"usuario\": \"emp03\",\n  \"clave\": \"hash03\",\n  \"estado\": true,\n  \"distrito\": { \"codigo\": 1 },\n  \"sexo\": { \"codigo\": 1 },\n  \"tipoDocumento\": { \"codigo\": 1 },\n  \"rol\": { \"codigo\": 2 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/empleado",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "empleado"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"José\",\n  \"apellidoPaterno\": \"Ramírez\",\n  \"apellidoMaterno\": \"Campos\",\n  \"numeroDocumento\": \"71000001\",\n  \"fechaNacimiento\": \"2007-01-15\",\n  \"nacionalidad\": \"Peruana\",\n  \"direccion\": \"Av. Universitaria 1500\",\n  \"telefono\": \"014200001\",\n  \"celular\": \"930000001\",\n  \"correo\": \"admin@casazapatillas.pe\",\n  \"usuario\": \"emp01\",\n  \"clave\": \"\",\n  \"estado\": true,\n  \"distrito\": { \"codigo\": 1 },\n  \"sexo\": { \"codigo\": 1 },\n  \"tipoDocumento\": { \"codigo\": 1 },\n  \"rol\": { \"codigo\": 1 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/empleado/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "empleado",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/empleado/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "empleado",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/empleado/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "empleado",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "proveedor",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/proveedor",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "proveedor"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/proveedor/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "proveedor",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/proveedor/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "proveedor",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razonSocial\": \"Calzado Urbano Perú S.A.C.\",\n  \"ruc\": \"20611223344\",\n  \"direccion\": \"Av. Abancay 1240\",\n  \"telefono\": \"014289654\",\n  \"correo\": \"contacto@calzadourbano.pe\",\n  \"contacto\": \"Pedro Quispe\",\n  \"estado\": true,\n  \"distrito\": { \"codigo\": 1 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/proveedor",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "proveedor"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razonSocial\": \"Importaciones Sport Lima S.A.C.\",\n  \"ruc\": \"20512345671\",\n  \"direccion\": \"Av. Argentina 2150\",\n  \"telefono\": \"014567890\",\n  \"correo\": \"ventas@sportlima.pe\",\n  \"contacto\": \"Marco Paredes\",\n  \"estado\": true,\n  \"distrito\": { \"codigo\": 2 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/proveedor/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "proveedor",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/proveedor/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "proveedor",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/proveedor/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "proveedor",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "venta",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/venta",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "venta"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/venta/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "venta",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/venta/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "venta",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findDetalle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/venta/detalle/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "venta",
+                "detalle",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": true,\n  \"cliente\": { \"codigo\": 1 },\n  \"empleado\": { \"codigo\": 1 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/venta",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "venta"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/venta/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "venta",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/venta/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "venta",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "compra",
+      "item": [
+        {
+          "name": "findAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/compra",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "compra"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findAllCustom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/compra/custom",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "compra",
+                "custom"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/compra/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "compra",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findDetalle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/compra/detalle/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "compra",
+                "detalle",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": true,\n  \"proveedor\": { \"codigo\": 1 },\n  \"empleado\": { \"codigo\": 1 }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/compra",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "compra"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/compra/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "compra",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "enable",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8999/casazapatillas/api/compra/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8999",
+              "path": [
+                "casazapatillas",
+                "api",
+                "compra",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
