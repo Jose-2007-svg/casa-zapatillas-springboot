@@ -35,27 +35,27 @@ Sistema web de gestión de inventario, compras y ventas para una tienda de zapat
 ## Capturas del sistema
 
 ### Inicio de sesión
-[docs/capturas/Login.png]
+<img src="docs/capturas/Login.png" alt="Login" width="100%">
 
 ### Menú Principal
-[docs/capturas/Men%C3%BA%20Principal.png]
+<img src="docs/capturas/Men%C3%BA%20Principal.png" alt="Menú Principal" width="100%">
 
 ### Ventas (Maestro - Detalle)
-[docs/capturas/Listado%20de%20Ventas.png]
-[docs/capturas/Registrar%20Venta.png]
-[docs/capturas/Ver%20Detalle%20de%20Venta.png]
+<img src="docs/capturas/Listado%20de%20Ventas.png" alt="Listado de Ventas" width="100%">
+<img src="docs/capturas/Registrar%20Venta.png" alt="Registrar Venta" width="100%">
+<img src="docs/capturas/Ver%20Detalle%20de%20Venta.png" alt="Ticket de Venta" width="100%">
 
 ### Compras (Maestro - Detalle)
-[docs/capturas/Listado%20de%20Compras-2.png]
-[docs/capturas/Registrar%20Compra-2.png]
-[docs/capturas/Ver%20Detalle%20de%20Compra-2.png]
+<img src="docs/capturas/Listado%20de%20Compras-2.png" alt="Listado de Compras" width="100%">
+<img src="docs/capturas/Registrar%20Compra-2.png" alt="Registrar Compra" width="100%">
+<img src="docs/capturas/Ver%20Detalle%20de%20Compra-2.png" alt="Orden de Compra" width="100%">
 
 ## Base de datos y documentación
 - Scripts SQL: carpeta `database/` (ejecuta primero `creacion de la bd casazapatillas.sql` y luego `insertando datos a la db casazapatillas.sql`).
 - Colección de Postman (API REST con JWT): `docs/api-casazapatillas-2026-1 jwt.postman_collection.json`.
 
 ### Modelo Lógico
-[docs/Logical.png]
+<img src="docs/Logical.png" alt="Modelo Lógico" width="100%">
 
 ### Modelo Físico
-[docs/modelo_fisico.png]
+<img src="docs/modelo_fisico.png" alt="Modelo Físico" width="100%">
